@@ -1,0 +1,12 @@
+node_modules
+.env
+dist
+out.txt
+test_output.txt
+out_debug.txt
+*.js
+!src/**/*.js
+!tests/**/*.js
+tests/fixtures/output.js
+mycat
+mycat.exe

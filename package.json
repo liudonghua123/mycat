@@ -1,0 +1,45 @@
+{
+  "name": "mycat",
+  "version": "1.0.0",
+  "description": "CLI tool to format and highlight code",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "start": "bun run src/bin.ts",
+    "dev": "bun run --watch src/bin.ts",
+    "build": "bun run build:lib && bun run build:bin",
+    "build:lib": "tsc -p tsconfig.build.json",
+    "build:bin": "bun build --compile src/bin.ts --outfile mycat",
+    "prepublishOnly": "bun run build:lib",
+    "test": "bun test tests/integration.test.ts",
+    "format": "prettier --write ."
+  },
+  "bin": {
+    "mycat": "dist/bin.js"
+  },
+  "type": "module",
+  "license": "MIT",
+  "author": "Liu Donghua",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/liudonghua123/mycat.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/node": "^25.0.1",
+    "@types/prettier": "^3.0.0"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "chalk": "^5.6.2",
+    "commander": "^14.0.2",
+    "lilconfig": "^3.1.3",
+    "prettier": "^3.7.4",
+    "shiki": "^3.20.0"
+  }
+}

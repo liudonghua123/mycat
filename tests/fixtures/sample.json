@@ -1,0 +1,8 @@
+{
+    "name": "mycat",
+    "private": true,
+    "features": [
+        "format",
+        "highlight"
+    ]
+}
